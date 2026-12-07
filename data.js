@@ -75,9 +75,8 @@ const PROJECTS = [
       { images: [ "images/nike/finish-bin.webp" ]},
       { heading: "Activation · Repackaging",
         text: "Once a pair is worn to the end, runners can lay it to rest in a keepsake box that carries their story with it." },
-      { images: [ "images/nike/box-set.webp" ]},
-      { images: [ "images/nike/box-hands.webp" ]},
-      { images: [ "images/nike/box-letter.webp" ]}
+      { narrow: true, images: [ "images/nike/box-set.webp" ]},
+      { narrow: true, grid: true, images: [ "images/nike/box-hands.webp", "images/nike/box-letter.webp" ]}
     ],
   },
   {
@@ -92,14 +91,14 @@ const PROJECTS = [
     blocks: [
       { text: "New York is a city of differences. Different backgrounds, ages, identities. But when people wear the same cap and cheer for the same team, they become one. This campaign challenges the way we label people. Using bold, stereotype-driven words to grab attention, then reframing them as something shared." },
       { images: [ "film:you-are-one-of-us" ]},
-      { grid: true, images: [
-        "images/you-are-one-of-us/nepo-baby.webp",
-        "images/you-are-one-of-us/drag-queen.webp",
-        "images/you-are-one-of-us/couch-potato.webp",
-        "images/you-are-one-of-us/fin-bro.webp",
-        "images/you-are-one-of-us/karen.webp",
-        "images/you-are-one-of-us/metal-head.webp",
+      { images: [ "images/you-are-one-of-us/nepo-baby.webp" ]},
+      { images: [ "images/you-are-one-of-us/drag-queen.webp" ]},
+      { images: [ "images/you-are-one-of-us/couch-potato.webp" ]},
+      { images: [ "images/you-are-one-of-us/fin-bro.webp" ]},
+      { images: [ "images/you-are-one-of-us/karen.webp" ]},
+      { grid: true, cols: 4, images: [
         "images/you-are-one-of-us/ipad-kid.webp",
+        "images/you-are-one-of-us/metal-head.webp",
         "images/you-are-one-of-us/red-neck.webp",
         "images/you-are-one-of-us/tech-bro.webp"
       ]},
@@ -121,7 +120,7 @@ const PROJECTS = [
       { images: [ "images/you-are-one-of-us/card-spread.mp4" ]},
       { images: [ "images/you-are-one-of-us/mural.webp" ]},
       { heading: "Under the Brim",
-        text: "" }, // ← 원래 사이트에서 The Roster와 같은 글이 들어가 있었어요. 새 설명을 써 넣으세요.
+        text: "A challenge where fans write their identity under the brim of their cap and share it to show they’re one of us." },
       { feed: true, images: [
         "images/you-are-one-of-us/caps-grid-1.webp",
         "images/you-are-one-of-us/caps-grid-2.webp"
@@ -129,7 +128,7 @@ const PROJECTS = [
     ],
   },
   {
-    id: "brooklyn-is-not-for-sale",
+    id: "brooklyn-is-not-for-sale", hero: "images/brooklyn-is-not-for-sale/hero.mp4",
     video: "videos/brooklyn-is-not-for-sale.mp4", poster: "videos/brooklyn-is-not-for-sale.jpg",
     category: "work",
     year: 2025,
@@ -138,6 +137,7 @@ const PROJECTS = [
     cover: "images/brooklyn-is-not-for-sale/the-cafe.webp",
     blocks: [
       { text: "The more Brooklyn got loved, the more of it got sold. Making way for luxury residences, high-end boutiques, and massive chain stores. We wanted to shine a light on the unchanging soul of Brooklyn. The parts that aren't for sale. It’s the spontaneous joy of a neighborhood corner party. It’s the quiet comfort of the bodega on your block. It’s your neighbor Eric, holding court on the same brownstone stoop, day after day. That is the real Brooklyn. The one we’ve always known. Brooklyn is not for sale." },
+      { images: [ "film:brooklyn-is-not-for-sale" ]},
       { images: [ "images/brooklyn-is-not-for-sale/poster-1.webp", "images/brooklyn-is-not-for-sale/poster-3.webp", "images/brooklyn-is-not-for-sale/poster-2.webp", "images/brooklyn-is-not-for-sale/poster-4.webp" ]},
       { heading: "Local shops",
         text: "Local shops are disappearing because of gentrification. So, we're putting up posters on construction walls to remember the stores we've lost." },
@@ -225,7 +225,7 @@ const PROJECTS = [
     ],
   },
   {
-    id: "tardy-but-loved", hero: "images/tardy-but-loved/letter.webp",
+    id: "tardy-but-loved", hero: "images/tardy-but-loved/letter.webp", heroFit: true,
     video: "videos/tardy-but-loved.mp4", poster: "videos/tardy-but-loved.jpg",
     category: "work",
     year: 2025,
@@ -455,7 +455,7 @@ const PROJECTS = [
   },
   { id: "the-gunners-dream", dark: true,         category: "notwork", year: 2025, title: "The Gunner’s Dream",        client: "Film",        cover: "images/the-gunners-dream/thumb.webp", thumb: "images/the-gunners-dream/thumb.webp",  blocks: [ { images: [ "youtube:4d1HaiT8dxM" ]} ] },
   {
-    id: "pink-floyd-reunion", dark: true, hero: "film:pink-floyd-reunion", video: "videos/pink-floyd-reunion.mp4", poster: "videos/pink-floyd-reunion.jpg",
+    id: "pink-floyd-reunion", dark: true, hero: "autofilm:pink-floyd-reunion", video: "videos/pink-floyd-reunion.mp4", poster: "videos/pink-floyd-reunion.jpg",
     category: "notwork",
     year: 2025,
     title: "Pink Floyd Reunion",
@@ -484,7 +484,7 @@ const PROJECTS = [
     cover: "images/franklin-gothic/page-12.webp",
     blocks: [
       { images: [ "images/franklin-gothic/lenticular-cards.webp" ]},
-      { images: [ "film:franklin-cards" ]},
+      { images: [ "films/franklin-cards.mp4" ]},
       { grid: true, images: [
         "images/franklin-gothic/page-01.webp",
         "images/franklin-gothic/page-02.webp",
@@ -502,7 +502,7 @@ const PROJECTS = [
         "images/franklin-gothic/page-14.webp",
         "images/franklin-gothic/page-15.webp"
       ]},
-      { images: [ "film:franklin-book" ]},
+      { images: [ "films/franklin-book.mp4" ]},
       { images: [ "images/franklin-gothic/overview.webp" ]}
     ],
   },

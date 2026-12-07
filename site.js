@@ -19,6 +19,7 @@ function media(src) {
   // 유튜브/비메오: "youtube:영상ID" 또는 "vimeo:영상ID"
   if (/^youtube:/.test(src)) return `<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${src.slice(8)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
   if (/^vimeo:/.test(src)) return `<div class="embed"><iframe src="https://player.vimeo.com/video/${src.slice(6)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+  if (/^autofilm:/.test(src)) { const f = src.slice(9); return `<video class="film" src="films/${f}.mp4" poster="films/${f}.jpg" autoplay muted loop controls playsinline></video>`; }
   if (/^film:/.test(src)) { const f = src.slice(5); return `<video class="film" src="films/${f}.mp4" poster="films/${f}.jpg" controls playsinline preload="none"></video>`; }
   return /\.(mp4|webm)$/i.test(src)
     ? `<video src="${src}" autoplay muted loop playsinline></video>`
@@ -30,7 +31,7 @@ function media(src) {
 // 크기는 실제 이미지 비율(dims.js)로 계산해서 잘리는 부분이 없어요.
 const GAP = 18;
 function ratioOf(src) {
-  if (/^(youtube|vimeo|film):/.test(src)) return 16 / 9;
+  if (/^(youtube|vimeo|film|autofilm):/.test(src)) return 16 / 9;
   const D = typeof DIMS !== "undefined" ? DIMS : {};
   const L = typeof LAYOUT !== "undefined" ? LAYOUT : {};
   if (D[src]) return D[src][0] / D[src][1];
@@ -63,14 +64,14 @@ function planBlock(b) {
   }
   // 배치 정보가 없으면: grid는 3개씩(4개면 2개씩), 나머지는 한 장씩
   const n = srcs.length;
-  const per = b.grid ? (n % 3 === 0 ? 3 : n % 2 === 0 ? 2 : 3) : 1;
+  const per = b.cols || (b.grid ? (n % 3 === 0 ? 3 : n % 2 === 0 ? 2 : 3) : 1);
   const groups = [];
   for (let i = 0; i < srcs.length; i += per) groups.push(srcs.slice(i, i + per).map(src => [{ src }]));
   return groups;
 }
 
 function galleryHTML(b) {
-  const cls = ["gallery", b.feed && "feed", b.bleed && "bleed", b.space && "space", b.small && "small", b.wide && "wide"].filter(Boolean).join(" ");
+  const cls = ["gallery", b.feed && "feed", b.bleed && "bleed", b.space && "space", b.small && "small", b.wide && "wide", b.narrow && "narrow"].filter(Boolean).join(" ");
   return `<div class="${cls}">` + planBlock(b).map(cols =>
     `<div class="g-row">` + cols.map(col =>
       `<div class="g-col">` + col.map(it => {
@@ -282,7 +283,7 @@ function renderProject() {
   const next = group[(i + 1) % group.length];
 
   const heroSrc = p.hero || p.cover;
-  let html = heroSrc ? `<div class="project-hero${p.heroRatio ? " crop" : ""}"${p.heroRatio ? ` style="aspect-ratio:${p.heroRatio}"` : ""}>${media(heroSrc)}</div>` : "";
+  let html = heroSrc ? `<div class="project-hero${p.heroRatio ? " crop" : ""}${p.heroFit ? " fit" : ""}"${p.heroRatio ? ` style="aspect-ratio:${p.heroRatio}"` : ""}>${media(heroSrc)}</div>` : "";
   html += `<div class="project"><div class="project-meta">
     <h1>${esc(p.title)}</h1>
     <div><dl>

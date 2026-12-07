@@ -901,4 +901,5 @@ const DIMS = {
 1236
 ]
 ,"images/you-are-one-of-us/card-spread.mp4":[1920,1250]
+,"films/franklin-cards.mp4":[1920,1080],"films/franklin-book.mp4":[1920,1080],"images/brooklyn-is-not-for-sale/hero.mp4":[1920,1068]
 };
