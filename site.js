@@ -179,6 +179,64 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") turnBook(book, -1);
 });
 
+// ── 오브제: 커서를 움직이면 사진 프레임이 넘어가며 돌아가는 (조금 서툰) 360° 뷰 ──
+function objectHTML(o) {
+  if (o.type === "clock") return `<div class="obj obj-clock" data-type="clock">
+      <div class="clock-card"><div class="clock-face" style="background-image:url('${o.face}')">
+        <svg class="hands" viewBox="0 0 ${o.w} ${o.h}"><g transform="translate(${o.cx} ${o.cy})">
+          <line class="h" x1="0" y1="18" x2="0" y2="-${o.r * 0.5}"/><line class="m" x1="0" y1="24" x2="0" y2="-${o.r * 0.8}"/>
+          <line class="s" x1="0" y1="34" x2="0" y2="-${o.r * 0.88}"/><circle r="9"/></g></svg>
+      </div><div class="clock-back" style="background-image:url('${o.back}')"></div></div>
+      <div class="obj-shadow"></div></div><p class="obj-hint">Move your cursor. It shows the time right now.</p>`;
+  const frames = [];
+  for (let i = 0; i < o.n; i++) frames.push(`${o.dir}/${String(i).padStart(2, "0")}.webp`);
+  const lit = o.lit ? Array.from({ length: o.litN }, (_, i) => `${o.lit}/${String(i).padStart(2, "0")}.webp`) : null;
+  return `<div class="obj" data-frames='${JSON.stringify(frames)}'${lit ? ` data-lit='${JSON.stringify(lit)}'` : ""}>
+    <img class="obj-img" src="${frames[0]}" alt="" draggable="false"><div class="obj-shadow"></div>
+    ${lit ? `<button class="obj-switch">Turn the light on</button>` : ""}</div>
+    <p class="obj-hint">Move your cursor to turn it around.</p>`;
+}
+function initObjects() {
+  document.querySelectorAll(".obj").forEach(el => {
+    let angle = 0, lastX = null;
+    const turn = dx => { angle = (angle + dx * 0.5) % 360; if (angle < 0) angle += 360; draw(); };
+    const onMove = x => { if (lastX !== null) turn(x - lastX); lastX = x; };
+    addEventListener("mousemove", e => onMove(e.clientX));
+    el.addEventListener("touchmove", e => onMove(e.touches[0].clientX), { passive: true });
+    el.addEventListener("touchend", () => lastX = null);
+    let draw;
+    if (el.dataset.type === "clock") {
+      const card = el.querySelector(".clock-card");
+      // 서툰 느낌: 각도를 15° 단위로 끊고, 살짝 흔들림
+      draw = () => { const a = Math.round(angle / 15) * 15; card.style.transform = `rotateY(${a}deg) rotateZ(${Math.sin(a / 40) * 2}deg)`; };
+      const h = el.querySelector(".h"), m = el.querySelector(".m"), s = el.querySelector(".s");
+      const tick = () => {
+        const d = new Date(), sec = d.getSeconds(), min = d.getMinutes() + sec / 60, hr = (d.getHours() % 12) + min / 60;
+        h.setAttribute("transform", `rotate(${hr * 30})`); m.setAttribute("transform", `rotate(${min * 6})`);
+        s.setAttribute("transform", `rotate(${sec * 6})`);
+      };
+      tick(); setInterval(tick, 1000);
+    } else {
+      const img = el.querySelector(".obj-img");
+      let frames = JSON.parse(el.dataset.frames), on = false;
+      const lit = el.dataset.lit ? JSON.parse(el.dataset.lit) : null;
+      [...frames, ...(lit || [])].forEach(f => { const i = new Image(); i.src = f; });
+      let cur = -1;
+      draw = () => {
+        const set = on ? lit : frames, i = Math.floor(angle / 360 * set.length) % set.length;
+        if (i === cur) return; cur = i;
+        img.src = set[i];
+        // 프레임마다 조금씩 삐뚤게
+        const j = (i * 7919) % 5 - 2;
+        img.style.transform = `translateX(-50%) rotate(${j * 0.6}deg) translateY(${(i % 3) * 2}px)`;
+      };
+      const sw = el.querySelector(".obj-switch");
+      if (sw) sw.addEventListener("click", () => { on = !on; cur = -1; el.classList.toggle("lit", on); sw.textContent = on ? "Turn the light off" : "Turn the light on"; draw(); });
+    }
+    draw();
+  });
+}
+
 function esc(s) {
   return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
@@ -300,6 +358,7 @@ function renderProject() {
       html += `<div class="block-text"><h2>${esc(b.heading || "")}</h2>${b.text ? `<p>${esc(b.text)}</p>` : ""}</div>`;
     }
     if (b.book) html += bookHTML(b.book);
+    if (b.object) html += objectHTML(b.object);
     if (b.images) {
       const imgs = b.images.filter(x => x !== heroSrc);
       if (imgs.length) html += galleryHTML({ ...b, images: imgs });
@@ -313,5 +372,6 @@ function renderProject() {
   main.innerHTML = html;
   layoutGalleries();
   initBooks();
+  initObjects();
   window.scrollTo(0, 0);
 }

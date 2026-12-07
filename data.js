@@ -363,6 +363,21 @@ const PROJECTS = [
   // ───────────────────── NOT WORK WORK ─────────────────────
   // 아직 내용이 비어 있어요. cover(대표 이미지)와 blocks(글, 이미지)를 채워 주세요.
   {
+    id: "rock-star-vase", category: "notwork", year: 2025, title: "Rock Star Vase", client: "Ceramics",
+    cover: "images/objects/vase-cover.webp", thumb: "images/objects/vase-cover.webp", noHero: true,
+    blocks: [ { object: { dir: "images/objects/vase", n: 12 } } ],
+  },
+  {
+    id: "cardboard-clock", category: "notwork", year: 2025, title: "Cardboard Clock", client: "Object",
+    cover: "images/objects/clock-cover.webp", thumb: "images/objects/clock-cover.webp", noHero: true,
+    blocks: [ { object: { type: "clock", face: "images/objects/clock/face.webp", back: "images/objects/clock/back.webp", w: 731, h: 1040, cx: 347, cy: 535, r: 245 } } ],
+  },
+  {
+    id: "cap-lamp", category: "notwork", year: 2025, title: "Cap Lamp", client: "Lighting",
+    cover: "images/objects/lamp-cover.webp", thumb: "images/objects/lamp-cover.webp", noHero: true,
+    blocks: [ { object: { dir: "images/objects/lamp", n: 17, lit: "images/objects/lamp-lit", litN: 9 } } ],
+  },
+  {
     id: "shot-on-iphone",
     category: "notwork",
     year: 2025,
