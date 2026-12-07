@@ -24,7 +24,7 @@ const SITE = {
 const PROJECTS = [
   // ───────────────────────── WORK ─────────────────────────
   {
-    id: "skip-the-fantasy",
+    id: "skip-the-fantasy", hero: "images/skip-the-fantasy/ooh-car-crash.webp",
     video: "videos/skip-the-fantasy.mp4", poster: "videos/skip-the-fantasy.jpg",
     category: "work",
     year: 2025,
@@ -32,25 +32,25 @@ const PROJECTS = [
     client: "Hinge",
     cover: "images/skip-the-fantasy/ooh-car-crash.webp",
     blocks: [
-      { text: "Couples who meet on dating apps often skip the “how we met” story, or feel it has to play like a movie. But how you met matters less than the fact that you did." },
+      { text: "Couples that have met on apps often skip the story on how they met, or think they need some grand story like a hollywood movie. But truthfully, it doesn't matter how you meet. It just matters that you actually met." },
       { images: [ "images/skip-the-fantasy/ooh-car-crash.webp" ]},
       { images: [ "youtube:wa0NONjAYmU", "youtube:LJPk4jyFBkI" ]},
       { images: [ "images/skip-the-fantasy/ooh-train.webp", "images/skip-the-fantasy/ooh-runners.webp" ]},
-      { heading: "Travel activity — The romantic destination you’ve been searching for",
-        text: "Paris is sold as the most romantic place on earth, but real life rarely plays like the movie. If you didn’t find love there, you can find it on Hinge." },
+      { heading: "Travel Activity · The Romantic Destination You’ve Been Searching For",
+        text: "People see places like Paris or the Eiffel Tower as romantic spots where love might happen. But those movie moments rarely do. So Hinge reframes it: “If you didn’t find love there, find it here.” The idea is to position Hinge as the real romantic activity." },
       { images: [ "images/skip-the-fantasy/ooh-new-york.webp", "images/skip-the-fantasy/ooh-london.webp", "images/skip-the-fantasy/ooh-paris.webp" ]},
-      { heading: "Activation — Hijacking travel activity platforms",
-        text: "Hinge, listed as a bookable romantic activity on travel booking sites." },
+      { heading: "Activation · Hijacking Travel Activity Platforms",
+        text: "Position Hinge as a “romantic activity” on travel booking sites, treating it like a tour or experience you can book." },
       { images: [ "images/skip-the-fantasy/expedia.webp" ]},
-      { heading: "Activation — Adult fairy tale",
-        text: "Fairy tales don’t happen in real life. So Hinge wrote a Reality Check Romance Book for grown-ups." },
+      { heading: "Activation · Adult Fairy Tale",
+        text: "Disney-style fairy tales don’t happen in real life. So Hinge created a “Reality Check Romance Book” for adults." },
       { images: [ "images/skip-the-fantasy/fairy-tale-books.webp" ]},
       { grid: true, images: [
       ]}
     ],
   },
   {
-    id: "you-are-one-of-us",
+    id: "you-are-one-of-us", hero: "videos/you-are-one-of-us.mp4",
     video: "videos/you-are-one-of-us.mp4", poster: "videos/you-are-one-of-us.jpg",
     category: "work",
     year: 2025,
@@ -59,7 +59,8 @@ const PROJECTS = [
     thumb: "images/you-are-one-of-us/thumb.webp",
     cover: "images/you-are-one-of-us/nepo-subway.webp",
     blocks: [
-      { text: "New York is a city of differences. But when people wear the same cap and cheer for the same team, they become one. The campaign takes the labels we put on each other and turns them into something shared." },
+      { text: "New York is a city of differences. Different backgrounds, ages, identities. But when people wear the same cap and cheer for the same team, they become one. This campaign challenges the way we label people. Using bold, stereotype-driven words to grab attention, then reframing them as something shared." },
+      { images: [ "film:you-are-one-of-us" ]},
       { grid: true, images: [
         "images/you-are-one-of-us/nepo-baby.webp",
         "images/you-are-one-of-us/drag-queen.webp",
@@ -76,19 +77,20 @@ const PROJECTS = [
         "images/you-are-one-of-us/nepo-subway.webp",
         "images/you-are-one-of-us/ooh-fin-bro.webp"
       ]},
-      { heading: "Pin your identity",
-        text: "A series of pins that lets people express who they are, while still being part of the same team." },
+      { heading: "Pin Your Identity",
+        text: "A series of pins allows people to express who they are, while still being part of the same team." },
       { images: [
         "images/you-are-one-of-us/pins.webp",
         "images/you-are-one-of-us/pin-afro.webp",
         "images/you-are-one-of-us/pin-korean.webp",
         "images/you-are-one-of-us/pin-black.webp"
       ]},
-      { heading: "The roster",
-        text: "Baseball card–style portraits of New York–based influencers from different backgrounds, brought together into a single collective image." },
+      { heading: "The Roster",
+        text: "The campaign extends into baseball card–style portraits of New York–based influencers from different backgrounds, bringing them together into a single collective image." },
+      { images: [ "images/you-are-one-of-us/card-spread.mp4" ]},
       { images: [ "images/you-are-one-of-us/mural.webp" ]},
-      { heading: "Under the brim",
-        text: "" }, // ← 원래 사이트에서 The roster와 같은 글이 들어가 있었어요. 새 설명을 써 넣으세요.
+      { heading: "Under the Brim",
+        text: "" }, // ← 원래 사이트에서 The Roster와 같은 글이 들어가 있었어요. 새 설명을 써 넣으세요.
       { images: [
         "images/you-are-one-of-us/caps-grid-1.webp",
         "images/you-are-one-of-us/caps-grid-2.webp"
@@ -104,21 +106,21 @@ const PROJECTS = [
     client: "Brooklyn Brewery",
     cover: "images/brooklyn-is-not-for-sale/the-cafe.webp",
     blocks: [
-      { text: "Brooklyn’s growth brought luxury residences, boutiques, and chain stores. But some things never change: the block parties, the corner bodega, the neighbors out on their stoops. That part isn’t for sale." },
+      { text: "The more Brooklyn got loved, the more of it got sold. Making way for luxury residences, high-end boutiques, and massive chain stores. We wanted to shine a light on the unchanging soul of Brooklyn. The parts that aren't for sale. It’s the spontaneous joy of a neighborhood corner party. It’s the quiet comfort of the bodega on your block. It’s your neighbor Eric, holding court on the same brownstone stoop, day after day. That is the real Brooklyn. The one we’ve always known. Brooklyn is not for sale." },
       { images: [ "images/brooklyn-is-not-for-sale/poster-1.webp", "images/brooklyn-is-not-for-sale/poster-3.webp", "images/brooklyn-is-not-for-sale/poster-2.webp", "images/brooklyn-is-not-for-sale/poster-4.webp" ]},
       { heading: "Local shops",
-        text: "As gentrification closes neighborhood shops, posters on construction walls remember them." },
+        text: "Local shops are disappearing because of gentrification. So, we're putting up posters on construction walls to remember the stores we've lost." },
       { images: [ "images/brooklyn-is-not-for-sale/nail-spa.webp", "images/brooklyn-is-not-for-sale/deli-wall.webp", "images/brooklyn-is-not-for-sale/the-cafe.webp" ]},
-      { heading: "Unsellable stories",
-        text: "The historic shops being pushed out, featured on Brooklyn Brewery cans." },
+      { heading: "Unsellable Stories",
+        text: "We featured Brooklyn's old, historic shops on our beer cans. The ones now being pushed out by gentrification." },
       { images: [ "images/brooklyn-is-not-for-sale/cans.webp", "images/brooklyn-is-not-for-sale/deli-can.webp", "images/brooklyn-is-not-for-sale/cheers.webp" ]},
       { heading: "Recycled beer boxes",
-        text: "Brooklyn Brewery boxes, turned into tables and chairs for block parties." },
+        text: "We're recycling Brooklyn Brewery beer boxes and turning them into tables and chairs for block parties." },
       { images: [ "images/brooklyn-is-not-for-sale/crate-table.webp", "images/brooklyn-is-not-for-sale/block-party-1.webp", "images/brooklyn-is-not-for-sale/block-party-2.webp", "images/brooklyn-is-not-for-sale/block-party-3.webp" ]}
     ],
   },
   {
-    id: "ask-humans",
+    id: "ask-humans", hero: "images/ask-humans/ask-humans.webp",
     video: "videos/ask-humans.mp4", poster: "videos/ask-humans.jpg",
     category: "work",
     year: 2025,
@@ -126,22 +128,22 @@ const PROJECTS = [
     client: "Reddit",
     cover: "images/ask-humans/ooh-chile.webp",
     blocks: [
-      { text: "AI answers can sound polished and still miss the point. Reddit is a living archive of lived experience: real answers, tested in real life." },
+      { text: "AI answers can look polished but still miss the point, and when they do, the cost is often time, money, or poor decisions. Ironically, people usually recognize the value of human insight only after something goes wrong. Reddit is not just a database. It is a living archive of lived experience. When AI gets it wrong, Reddit offers answers shaped by people who have actually been there, responses tested in real life, not just generated from patterns." },
       { images: [ "images/ask-humans/ask-humans.webp", "images/ask-humans/ooh-chile.webp", "images/ask-humans/ooh-scammed.webp", "images/ask-humans/ooh-subway.webp", "images/ask-humans/ooh-legit.webp", "images/ask-humans/ooh-insomnia.webp" ]},
       { heading: "Caffè /Promted",
-        text: "A café built around AI’s worst culinary ideas." },
+        text: "A café powered by AI’s worst culinary ideas." },
       { grid: true, images: [ "images/ask-humans/menu-1.webp", "images/ask-humans/menu-2.webp", "images/ask-humans/menu-3.webp", "images/ask-humans/menu-4.webp" ]},
       { images: [ "images/ask-humans/caffe-robot-1.webp", "images/ask-humans/caffe-robot-2.webp" ]},
-      { heading: "The AI dating bible",
-        text: "A pickup-line collection written by a thoroughly unqualified “love expert.”" },
+      { heading: "The AI Dating Bible",
+        text: "A collection of pickup lines written by someone who has never been on a date. The least qualified love expert in history." },
       { images: [ "images/ask-humans/love-book-cover.webp", "images/ask-humans/dating-bible-book.webp" ]},
-      { heading: "Ask Humans bottle",
-        text: "Every ChatGPT question uses water. The empty bottle is a reminder to pause, and ask a human first." },
+      { heading: "Ask Humans Bottle",
+        text: "Every ChatGPT question uses about 0.5 liters of water. So we made an empty bottle that reminds you to pause, think, and ask a human first." },
       { images: [ "images/ask-humans/bottles.webp", "images/ask-humans/bottle-1.webp", "images/ask-humans/bottle-2.webp", "images/ask-humans/bottle-3.webp" ]}
     ],
   },
   {
-    id: "starbucks-now",
+    id: "starbucks-now", hero: "videos/starbucks-now.mp4",
     video: "videos/starbucks-now.mp4", poster: "videos/starbucks-now.jpg",
     category: "work",
     year: 2025,
@@ -151,16 +153,17 @@ const PROJECTS = [
     cover: "images/starbucks-now/cover.webp",
     color: "#00704A",
     blocks: [
-      { text: "Starbucks customers order heavily customized drinks, so Today’s Menu doesn’t reflect what people actually drink. Now is a menu built on real-time order data, making custom drinks easier to order and easier to share." },
+      { text: "People order micro-customized drinks at Starbucks. Like Grande Flat White Latte with whipped cream and skim milk. However, their Today's Menu needs to reflect the orders people are actually placing. So, to help people order customized drinks and encourage them to share their drinks socially, we're creating a new platform called ‘Now.’ A completely new menu system based on real-time data that shows what people are ordering now." },
+      { images: [ "film:starbucks-now" ]},
       { images: [ "images/starbucks-now/custom-cups.webp" ]},
-      { heading: "Out of home",
-        text: "A real-time leaderboard of the most popular custom drinks in each region." },
+      { heading: "Out of Home",
+        text: "Real-time leaderboard showing the most popular custom drinks in each region." },
       { images: [ "images/starbucks-now/leaderboard-subway.mp4", "images/starbucks-now/leaderboard-bus.mp4" ]},
       { images: [ "images/starbucks-now/notification.webp", "images/starbucks-now/tiktok.webp", "images/starbucks-now/now-logo.mp4" ]}
     ],
   },
   {
-    id: "bic",
+    id: "bic", hero: "images/bic/very-first-google-wide.webp",
     video: "videos/bic.mp4", poster: "videos/bic.jpg",
     category: "work",
     year: 2025,
@@ -169,10 +172,11 @@ const PROJECTS = [
     thumb: "images/bic/thumb.webp",
     cover: "images/bic/very-first-google-wide.webp",
     blocks: [
-      { text: "Every great idea starts with a pen stroke. From garage startups to boardrooms, many of tech’s biggest breakthroughs were first sketched with a BIC." },
+      { text: "At BIC, we believe every great idea starts with a simple stroke of a pen. Long before tech giants changed the world, their ideas were sketched, scribbled, and brainstormed with a BIC. From garage startups to boardroom breakthroughs, we’ve been the quiet partner behind innovation. Our pens have sparked the inventions, products, and technologies that shape our lives today. We’re more than just writing tools, we’re the first step in every revolution." },
       { images: [ "images/bic/very-first-google-wide.webp" ]},
+      { images: [ "film:bic" ]},
       { heading: "An innovation that created innovations",
-        text: "A limited edition honoring the pens behind history’s biggest ideas. Its worn, vintage finish echoes the sketches and notes where they began." },
+        text: "An innovation that created innovations Edition honors the pen that sparked world-changing innovations. With a vintage, worn design, each pen symbolizes the sketches and notes behind history’s biggest innovations." },
       { grid: true, images: [
         "images/bic/very-first-tesla.webp",
         "images/bic/very-first-google.webp",
@@ -197,7 +201,7 @@ const PROJECTS = [
     thumb: "images/tardy-but-loved/thumb.webp",
     cover: "images/tardy-but-loved/poster.webp",
     blocks: [
-      { text: "New York’s orange subway seats are being retired. Late, worn out, sometimes smelly, but always there. Commute companions, nap spots, stages for human drama. This is their last ride. Thanks, orange seats!" },
+      { text: "New York’s infamous orange subway seats are finally retiring! 🚇💨 Late, worn-out, and sometimes… suspiciously smelly. But always there. A silent companion on groggy commutes, a cradle for naps, and an unexpected stage for human drama. Now, it’s time for the last ride. Always late, always real. Thanks, orange seats!" },
       { images: [
         "images/tardy-but-loved/letter.webp",
         "images/tardy-but-loved/poster.webp"
@@ -215,7 +219,7 @@ const PROJECTS = [
     ],
   },
   {
-    id: "blue-shield",
+    id: "blue-shield", hero: "images/blue-shield/tattoo-skin.webp", heroRatio: 3.4,
     video: "videos/blue-shield.mp4", poster: "videos/blue-shield.jpg",
     category: "work",
     year: 2025,
@@ -223,11 +227,11 @@ const PROJECTS = [
     client: "Vaseline",
     cover: "images/blue-shield/tattoo-skin.webp",
     blocks: [
-      { text: "The U.S. tattoo industry keeps growing, but hygiene standards haven’t kept pace. Around 2 million infections are reported every year. Vaseline, trusted for tattoo aftercare, sets a new standard for clean studios and safe customers." },
+      { text: "The U.S. tattoo industry is booming, but hygiene standards aren’t keeping up. Every year, 2 million infections are reported due to a lack of regulation. As a trusted name in tattoo aftercare, Vaseline will set a new standard for sanitation. Helping tattoo parlors stay clean and customers stay safe." },
       { images: [ "images/blue-shield/tattoo-skin.webp" ]},
-      { images: [ "vimeo:1054670689" ]},
-      { heading: "Blue Shield stars",
-        text: "Michelin Stars, but for cleanliness. The more stars a studio earns, the cleaner it is." },
+      { images: [ "film:blue-shield" ]},
+      { heading: "Blue Shield Stars",
+        text: "Like Michelin Stars, but for cleanliness. The more stars, the cleaner the studio." },
       { grid: true, images: [
         "images/blue-shield/star-1.webp",
         "images/blue-shield/star-2.webp",
@@ -237,14 +241,14 @@ const PROJECTS = [
         "images/blue-shield/window-stickers.webp",
         "images/blue-shield/map.webp"
       ]},
-      { heading: "Vaseline artist edition",
-        text: "Collaborations with renowned tattoo artists on collectible packaging." },
+      { heading: "Vaseline Artist Edition",
+        text: "Collaborations with renowned artists. Unique, collectible packages that elevate our standard." },
       { grid: true, images: [
         "images/blue-shield/bangbang.webp", "images/blue-shield/dr-woo.webp",
         "images/blue-shield/mr-k.webp"
       ]},
-      { heading: "Hygiene care kit",
-        text: "The aftercare essentials for safe, sanitary healing." },
+      { heading: "Hygiene Care Kit",
+        text: "Designed a tattoo hygiene care kit including essential aftercare items to promote safe and sanitary tattoo healing." },
       { images: [ "images/blue-shield/care-kit.webp" ]}
     ],
   },
@@ -257,53 +261,54 @@ const PROJECTS = [
     client: "Heinz",
     cover: "videos/heinzack-the-morning.jpg",
     blocks: [
-      { text: "In 2013, McDonald’s ended its 40-year partnership with Heinz after Heinz hired a former Burger King CEO. Heinz answers with its spicy ketchup line: a food truck parked by the McDonald’s drive-thru, upgrading breakfasts for free." },
-      { images: [ "vimeo:1030473122" ]},
-      { heading: "Heinzack the morning",
-        text: "Taking over the drive-thru to upgrade the McMorning with Heinz spicy ketchup and fresh ingredients." },
+      { text: "In 2013, McDonald’s ended its 40-year partnership with Heinz, all because Heinz hired the former Burger King CEO as a new boss. McDonald’s made its ketchup, but sales fell, and customers left. Now, Heinz is spicing things up with a bold move to promote the series of hot ketchup by parking a food truck near McDonald’s drive-thru and upgrading breakfasts with free ketchup. Hey, McDonald’s, Let’s spice it up again." },
+      { images: [ "film:heinzack-the-morning" ]},
+      { heading: "Heinzack the Morning",
+        text: "We hijacked their drive-thru and upgraded the McMornings with Heinz spicy ketchup and fresh ingredients." },
       { grid: true, images: [
         "images/heinzack-the-morning/drive-thru-map.mp4",
         "images/heinzack-the-morning/mcmuffin.mp4"
       ]},
-      { text: "Customer-preference packages, delivered during board meetings." },
+      { text: "We will also distribute packages with customer preferences written on them during board meetings." },
       { images: [ "images/heinzack-the-morning/package.mp4" ]}
     ],
   },
   {
-    id: "imagine-if-they-chose",
+    id: "imagine-if-they-chose", hero: "images/imagine-if-they-chose/jordan.webp",
     video: "videos/imagine-if-they-chose.mp4", poster: "videos/imagine-if-they-chose.jpg",
     category: "work",
     year: 2025,
     title: "Imagine if they chose",
     client: "Impossible Foods",
-    thumb: "images/imagine-if-they-chose/thumb.webp",
+    thumb: "images/imagine-if-they-chose/jordan.webp",
     cover: "images/imagine-if-they-chose/billboard-he.webp",
     blocks: [
-      { text: "Red meat is seen as the ultimate protein, but it comes with inflammation. Plant-based meat delivers comparable protein with less inflammation, so athletes can perform longer, and last longer." },
+      { text: "Red meat is often viewed as the protein king, but it comes with inflammatory baggage. Contrary to popular belief, plant-based alternatives pack a protein punch for building strength without the inflammation. Helping you power further and last longer." },
       { grid: true, images: [
         "images/imagine-if-they-chose/jordan.webp",
         "images/imagine-if-they-chose/nadal.webp",
         "images/imagine-if-they-chose/arnold.webp", "images/imagine-if-they-chose/billboard-serena.webp",
         "images/imagine-if-they-chose/alex-morgan.webp"
       ]},
-      { heading: "Out of home",
-        text: "Retired legends, brought back to show what plant-based could have done for them." },
+      { heading: "Out of Home",
+        text: "Bring back the retired athletes to show that plant-based meat is a choice that helps maintain long-term performance." },
       { images: [
         "images/imagine-if-they-chose/billboard-he.webp",
         "images/imagine-if-they-chose/billboard-she.webp",
         "images/imagine-if-they-chose/patty-shake-plate.webp"
       ]},
       { heading: "Collaborations",
-        text: "Burger-patty-flavored shakes and patty-shaped weight plates with the biggest name in protein. And a partnership with FC24 that brings retired legends back into the game." },
+        text: "We collaborated with the largest protein brand to create burger patty-flavored shakes and weight plates shaped like burger patties, capturing the attention of gym enthusiasts. Additionally, we partnered with FC24 to bring retired legendary players back into the game." },
       { images: [
-        "images/imagine-if-they-chose/fc24-logo.webp",
-        "images/imagine-if-they-chose/fc24.mp4",
+        "images/imagine-if-they-chose/fc24.mp4"
+      ]},
+      { images: [
         "images/imagine-if-they-chose/fc24-cards.webp"
       ]}
     ],
   },
   {
-    id: "we-will-not-be-closed",
+    id: "we-will-not-be-closed", hero: "images/we-will-not-be-closed/cover.mp4",
     video: "videos/we-will-not-be-closed.mp4", poster: "videos/we-will-not-be-closed.jpg",
     category: "work",
     year: 2025,
@@ -312,8 +317,8 @@ const PROJECTS = [
     cover: "images/we-will-not-be-closed/cover-still.webp",
     blocks: [
       { text: "Immigrant-owned small businesses in neighborhoods like Chinatown, Koreatown, and Little Italy bring cultural richness and economic vitality to New York, forming an essential part of the city’s identity. Losing these communities to anti-immigration policies would mean losing a treasured piece of what makes New York unique." },
-      { heading: "Vote to keep our doors open",
-        text: "#wewontbeclosed  @wewontbeclosed" },
+      { heading: "VOTE TO KEEP OUR DOORS OPEN",
+        text: "We fight Trump’s anti-immigration agenda that threatens the future of our communities. #wewontbeclosed" },
       { grid: true, images: [
         "images/we-will-not-be-closed/post-1.webp",
         "images/we-will-not-be-closed/post-2.webp",

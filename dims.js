@@ -900,4 +900,5 @@ const DIMS = {
 1600,
 1236
 ]
+,"images/you-are-one-of-us/card-spread.mp4":[1920,1250]
 };
