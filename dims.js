@@ -902,4 +902,5 @@ const DIMS = {
 ]
 ,"images/you-are-one-of-us/card-spread.mp4":[1920,1250]
 ,"films/franklin-cards.mp4":[1920,1080],"films/franklin-book.mp4":[1920,1080],"images/brooklyn-is-not-for-sale/hero.mp4":[1920,1068]
+,"images/we-will-not-be-closed/poles.mp4":[1200,1500]
 };

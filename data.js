@@ -355,7 +355,8 @@ const PROJECTS = [
         "images/we-will-not-be-closed/post-5.webp",
         "images/we-will-not-be-closed/post-6.webp"
       ]},
-      { space: true, images: [ "images/we-will-not-be-closed/instagram.webp", "images/we-will-not-be-closed/cover.mp4" ]}
+      { space: true, images: [ "images/we-will-not-be-closed/instagram.webp", "images/we-will-not-be-closed/cover.mp4" ]},
+      { space: true, images: [ "images/we-will-not-be-closed/poles.mp4" ]}
     ],
   },
 
