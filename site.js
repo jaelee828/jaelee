@@ -283,7 +283,7 @@ function renderProject() {
   const prev = group[(i - 1 + group.length) % group.length];
   const next = group[(i + 1) % group.length];
 
-  const heroSrc = p.hero || p.cover;
+  const heroSrc = p.noHero ? "" : (p.hero || p.cover);
   let html = heroSrc ? `<div class="project-hero${p.heroRatio ? " crop" : ""}${p.heroFit ? " fit" : ""}"${p.heroRatio ? ` style="aspect-ratio:${p.heroRatio}"` : ""}>${media(heroSrc)}</div>` : "";
   html += `<div class="project"><div class="project-meta">
     <h1>${esc(p.title)}</h1>
