@@ -41,21 +41,12 @@ const PROJECTS = [
       { images: [ "images/skip-the-fantasy/ooh-new-york.webp", "images/skip-the-fantasy/ooh-london.webp", "images/skip-the-fantasy/ooh-paris.webp" ]},
       { heading: "Activation — Hijacking travel activity platforms",
         text: "Hinge, listed as a bookable romantic activity on travel booking sites." },
-      { images: [ "images/skip-the-fantasy/expedia.webp", IMG + "6c3ad012-a993-4f14-b710-be20bf97eeab/%E1%84%92%E1%85%B2%E1%84%83%E1%85%A2%E1%84%91%E1%85%A9%E1%86%AB+%E1%84%86%E1%85%A9%E1%86%A8%E1%84%8B%E1%85%A5%E1%86%B8.png" ]},
+      { images: [ "images/skip-the-fantasy/expedia.webp" ]},
       { heading: "Activation — Adult fairy tale",
         text: "Fairy tales don’t happen in real life. So Hinge wrote a Reality Check Romance Book for grown-ups." },
       { images: [ "images/skip-the-fantasy/fairy-tale-books.webp" ]},
       { grid: true, images: [
-        IMG + "41084ec3-4200-4ed5-8b97-be96fda0d66e/01.png",
-        IMG + "effe5b2e-e1ba-4676-a8df-67661c824c3d/02.png",
-        IMG + "a83986b2-ab9e-4d3c-b4e1-3bf69fa097ed/03.png",
-        IMG + "67541163-848e-4c54-8f3e-1aee378f02c1/04.png",
-        IMG + "9e81493f-4f38-4e3a-9fc8-8d636a3a10e0/05.png",
-        IMG + "810be066-0c62-4b4c-9846-5ddd76b6fba4/06.png",
-        IMG + "53c4dde6-c58b-450b-bee1-dc926326088f/07.png",
-        IMG + "78105c1d-ce03-49b8-85d1-d028a842c1c0/08.png",
-        IMG + "fe88ac55-805d-40aa-b292-17c527bfe826/09.png",
-      ]},
+      ]}
     ],
   },
   {
@@ -78,12 +69,12 @@ const PROJECTS = [
         "images/you-are-one-of-us/metal-head.webp",
         "images/you-are-one-of-us/ipad-kid.webp",
         "images/you-are-one-of-us/red-neck.webp",
-        "images/you-are-one-of-us/tech-bro.webp",
+        "images/you-are-one-of-us/tech-bro.webp"
       ]},
       { images: [
         "images/you-are-one-of-us/wildposting.webp",
         "images/you-are-one-of-us/nepo-subway.webp",
-        "images/you-are-one-of-us/ooh-fin-bro.webp",
+        "images/you-are-one-of-us/ooh-fin-bro.webp"
       ]},
       { heading: "Pin your identity",
         text: "A series of pins that lets people express who they are, while still being part of the same team." },
@@ -91,7 +82,7 @@ const PROJECTS = [
         "images/you-are-one-of-us/pins.webp",
         "images/you-are-one-of-us/pin-afro.webp",
         "images/you-are-one-of-us/pin-korean.webp",
-        "images/you-are-one-of-us/pin-black.webp",
+        "images/you-are-one-of-us/pin-black.webp"
       ]},
       { heading: "The roster",
         text: "Baseball card–style portraits of New York–based influencers from different backgrounds, brought together into a single collective image." },
@@ -100,8 +91,8 @@ const PROJECTS = [
         text: "" }, // ← 원래 사이트에서 The roster와 같은 글이 들어가 있었어요. 새 설명을 써 넣으세요.
       { images: [
         "images/you-are-one-of-us/caps-grid-1.webp",
-        "images/you-are-one-of-us/caps-grid-2.webp",
-      ]},
+        "images/you-are-one-of-us/caps-grid-2.webp"
+      ]}
     ],
   },
   {
@@ -123,7 +114,7 @@ const PROJECTS = [
       { images: [ "images/brooklyn-is-not-for-sale/cans.webp", "images/brooklyn-is-not-for-sale/deli-can.webp", "images/brooklyn-is-not-for-sale/cheers.webp" ]},
       { heading: "Recycled beer boxes",
         text: "Brooklyn Brewery boxes, turned into tables and chairs for block parties." },
-      { images: [ "images/brooklyn-is-not-for-sale/crate-table.webp", "images/brooklyn-is-not-for-sale/block-party-1.webp", "images/brooklyn-is-not-for-sale/block-party-2.webp", "images/brooklyn-is-not-for-sale/block-party-3.webp" ]},
+      { images: [ "images/brooklyn-is-not-for-sale/crate-table.webp", "images/brooklyn-is-not-for-sale/block-party-1.webp", "images/brooklyn-is-not-for-sale/block-party-2.webp", "images/brooklyn-is-not-for-sale/block-party-3.webp" ]}
     ],
   },
   {
@@ -146,7 +137,7 @@ const PROJECTS = [
       { images: [ "images/ask-humans/love-book-cover.webp", "images/ask-humans/dating-bible-book.webp" ]},
       { heading: "Ask Humans bottle",
         text: "Every ChatGPT question uses water. The empty bottle is a reminder to pause, and ask a human first." },
-      { images: [ "images/ask-humans/bottles.webp", "images/ask-humans/bottle-1.webp", "images/ask-humans/bottle-2.webp", "images/ask-humans/bottle-3.webp" ]},
+      { images: [ "images/ask-humans/bottles.webp", "images/ask-humans/bottle-1.webp", "images/ask-humans/bottle-2.webp", "images/ask-humans/bottle-3.webp" ]}
     ],
   },
   {
@@ -165,7 +156,7 @@ const PROJECTS = [
       { heading: "Out of home",
         text: "A real-time leaderboard of the most popular custom drinks in each region." },
       { images: [ "images/starbucks-now/leaderboard-subway.mp4", "images/starbucks-now/leaderboard-bus.mp4" ]},
-      { images: [ "images/starbucks-now/notification.webp", "images/starbucks-now/tiktok.webp", "images/starbucks-now/now-logo.mp4" ]},
+      { images: [ "images/starbucks-now/notification.webp", "images/starbucks-now/tiktok.webp", "images/starbucks-now/now-logo.mp4" ]}
     ],
   },
   {
@@ -186,15 +177,14 @@ const PROJECTS = [
         "images/bic/very-first-tesla.webp",
         "images/bic/very-first-google.webp",
         "images/bic/very-first-netflix.webp",
-        "images/bic/very-first-amazon.webp",
+        "images/bic/very-first-amazon.webp"
       ]},
       { images: [
         "images/bic/bus-shelter.webp",
         "images/bic/ooh-google.webp",
-        IMG + "cc545037-f853-4699-8e61-905f5d6e8210/an-innovation-that-created.png",
         "images/bic/pen-boxes.webp",
-        "images/bic/banner.webp",
-      ]},
+        "images/bic/banner.webp"
+      ]}
     ],
   },
   {
@@ -210,19 +200,18 @@ const PROJECTS = [
       { text: "New York’s orange subway seats are being retired. Late, worn out, sometimes smelly, but always there. Commute companions, nap spots, stages for human drama. This is their last ride. Thanks, orange seats!" },
       { images: [
         "images/tardy-but-loved/letter.webp",
-        "images/tardy-but-loved/poster.webp",
-        IMG + "bbd81c26-1d26-448c-bd21-609dc0834e1f/copy.png",
+        "images/tardy-but-loved/poster.webp"
       ]},
       { heading: "@TardybutLoved", text: "" },
       { images: [
         "images/tardy-but-loved/seats-grid.webp",
-        "images/tardy-but-loved/in-the-wild.webp",
+        "images/tardy-but-loved/in-the-wild.webp"
       ]},
       { grid: true, images: [
         "images/tardy-but-loved/seat-letter.mp4",
-        "images/tardy-but-loved/subway-door.mp4",
+        "images/tardy-but-loved/subway-door.mp4"
       ]},
-      { images: [ "images/tardy-but-loved/instagram-stories.webp" ]},
+      { images: [ "images/tardy-but-loved/instagram-stories.webp" ]}
     ],
   },
   {
@@ -233,11 +222,6 @@ const PROJECTS = [
     title: "Blue Shield",
     client: "Vaseline",
     cover: "images/blue-shield/tattoo-skin.webp",
-    awards: [
-      IMG + "d54fc696-2f86-4478-af01-4f063b28a3aa/newyork+fest.png",
-      IMG + "f1fecfd0-bfa2-414e-b8f9-9ff834ae9e12/young+ones.png",
-      IMG + "732050bb-6334-47de-9233-c1851ddf6291/andy+awards.png",
-    ],
     blocks: [
       { text: "The U.S. tattoo industry keeps growing, but hygiene standards haven’t kept pace. Around 2 million infections are reported every year. Vaseline, trusted for tattoo aftercare, sets a new standard for clean studios and safe customers." },
       { images: [ "images/blue-shield/tattoo-skin.webp" ]},
@@ -247,21 +231,21 @@ const PROJECTS = [
       { grid: true, images: [
         "images/blue-shield/star-1.webp",
         "images/blue-shield/star-2.webp",
-        "images/blue-shield/star-3.webp",
+        "images/blue-shield/star-3.webp"
       ]},
       { images: [
         "images/blue-shield/window-stickers.webp",
-        "images/blue-shield/map.webp",
+        "images/blue-shield/map.webp"
       ]},
       { heading: "Vaseline artist edition",
         text: "Collaborations with renowned tattoo artists on collectible packaging." },
       { grid: true, images: [
         "images/blue-shield/bangbang.webp", "images/blue-shield/dr-woo.webp",
-        "images/blue-shield/mr-k.webp",
+        "images/blue-shield/mr-k.webp"
       ]},
       { heading: "Hygiene care kit",
         text: "The aftercare essentials for safe, sanitary healing." },
-      { images: [ "images/blue-shield/care-kit.webp" ]},
+      { images: [ "images/blue-shield/care-kit.webp" ]}
     ],
   },
   {
@@ -271,19 +255,18 @@ const PROJECTS = [
     year: 2025,
     title: "Heinzack the Morning",
     client: "Heinz",
-    cover: IMG + "92c26f75-8c3c-4a64-9e4f-549a7d2d5498/heinzack+cover.png",
+    cover: "videos/heinzack-the-morning.jpg",
     blocks: [
       { text: "In 2013, McDonald’s ended its 40-year partnership with Heinz after Heinz hired a former Burger King CEO. Heinz answers with its spicy ketchup line: a food truck parked by the McDonald’s drive-thru, upgrading breakfasts for free." },
-      { images: [ IMG + "92c26f75-8c3c-4a64-9e4f-549a7d2d5498/heinzack+cover.png" ]},
       { images: [ "vimeo:1030473122" ]},
       { heading: "Heinzack the morning",
         text: "Taking over the drive-thru to upgrade the McMorning with Heinz spicy ketchup and fresh ingredients." },
       { grid: true, images: [
         "images/heinzack-the-morning/drive-thru-map.mp4",
-        "images/heinzack-the-morning/mcmuffin.mp4",
+        "images/heinzack-the-morning/mcmuffin.mp4"
       ]},
       { text: "Customer-preference packages, delivered during board meetings." },
-      { images: [ "images/heinzack-the-morning/package.mp4" ]},
+      { images: [ "images/heinzack-the-morning/package.mp4" ]}
     ],
   },
   {
@@ -301,24 +284,22 @@ const PROJECTS = [
         "images/imagine-if-they-chose/jordan.webp",
         "images/imagine-if-they-chose/nadal.webp",
         "images/imagine-if-they-chose/arnold.webp", "images/imagine-if-they-chose/billboard-serena.webp",
-        "images/imagine-if-they-chose/alex-morgan.webp",
+        "images/imagine-if-they-chose/alex-morgan.webp"
       ]},
       { heading: "Out of home",
         text: "Retired legends, brought back to show what plant-based could have done for them." },
       { images: [
         "images/imagine-if-they-chose/billboard-he.webp",
         "images/imagine-if-they-chose/billboard-she.webp",
-        "images/imagine-if-they-chose/patty-shake-plate.webp",
+        "images/imagine-if-they-chose/patty-shake-plate.webp"
       ]},
       { heading: "Collaborations",
         text: "Burger-patty-flavored shakes and patty-shaped weight plates with the biggest name in protein. And a partnership with FC24 that brings retired legends back into the game." },
       { images: [
-        IMG + "45198ca8-ab61-4271-aee6-b627e773ab4a/Untitled+%284%29.gif",
         "images/imagine-if-they-chose/fc24-logo.webp",
         "images/imagine-if-they-chose/fc24.mp4",
-        IMG + "fb4c5c89-305b-4eb0-ae4d-cf6a6cb852fa/fifa.png",
-        "images/imagine-if-they-chose/fc24-cards.webp",
-      ]},
+        "images/imagine-if-they-chose/fc24-cards.webp"
+      ]}
     ],
   },
   {
@@ -339,9 +320,9 @@ const PROJECTS = [
         "images/we-will-not-be-closed/post-3.webp",
         "images/we-will-not-be-closed/post-4.webp",
         "images/we-will-not-be-closed/post-5.webp",
-        "images/we-will-not-be-closed/post-6.webp",
+        "images/we-will-not-be-closed/post-6.webp"
       ]},
-      { images: [ "images/we-will-not-be-closed/instagram.webp", "images/we-will-not-be-closed/cover.mp4" ]},
+      { images: [ "images/we-will-not-be-closed/instagram.webp", "images/we-will-not-be-closed/cover.mp4" ]}
     ],
   },
 
@@ -373,8 +354,8 @@ const PROJECTS = [
         "images/shot-on-iphone/hill-street.webp",
         "images/shot-on-iphone/dolsan-gil.webp",
         "images/shot-on-iphone/phone-booth.webp",
-        "images/shot-on-iphone/seoul-garage.webp",
-      ]},
+        "images/shot-on-iphone/seoul-garage.webp"
+      ]}
     ],
   },
   {
@@ -403,8 +384,8 @@ const PROJECTS = [
         "images/memories-with-these-guys/boat.webp",
         "images/memories-with-these-guys/lava-rocks.webp",
         "images/memories-with-these-guys/mixer-truck.webp",
-        "images/memories-with-these-guys/traffic-light.webp",
-      ]},
+        "images/memories-with-these-guys/traffic-light.webp"
+      ]}
     ],
   },
   {
@@ -435,8 +416,8 @@ const PROJECTS = [
         "images/memories-with-this-guy/blue-house.webp",
         "images/memories-with-this-guy/fishing-pier.webp",
         "images/memories-with-this-guy/fridge-sneakers.webp",
-        "images/memories-with-this-guy/apple.webp",
-      ]},
+        "images/memories-with-this-guy/apple.webp"
+      ]}
     ],
   },
   { id: "the-gunners-dream",         category: "notwork", year: 2025, title: "The Gunner’s Dream",        client: "Film",        cover: "images/the-gunners-dream/thumb.webp", thumb: "images/the-gunners-dream/thumb.webp",  blocks: [ { images: [ "youtube:4d1HaiT8dxM" ]} ] },
@@ -458,7 +439,7 @@ const PROJECTS = [
       { grid: true, images: [ "images/pink-floyd-reunion/staff-pass.webp", "images/pink-floyd-reunion/wristband.webp", "images/pink-floyd-reunion/lighter.webp", "images/pink-floyd-reunion/matches.webp", "images/pink-floyd-reunion/scarf.webp", "images/pink-floyd-reunion/hammer.webp" ]},
       { heading: "Teaser",
         text: "Single words appear in different cities around the world with only a date and a QR code. Strangers connect to complete the sentence: From fragment, we rise again.",
-        images: [ "images/pink-floyd-reunion/ooh-from.webp", "images/pink-floyd-reunion/ooh-fragment.webp", "images/pink-floyd-reunion/ooh-we-rise.webp", "images/pink-floyd-reunion/ooh-cities.webp", "images/pink-floyd-reunion/spotify.webp", "images/pink-floyd-reunion/instagram-ar.webp", "images/pink-floyd-reunion/social.webp", "images/pink-floyd-reunion/press.webp" ]},
+        images: [ "images/pink-floyd-reunion/ooh-from.webp", "images/pink-floyd-reunion/ooh-fragment.webp", "images/pink-floyd-reunion/ooh-we-rise.webp", "images/pink-floyd-reunion/ooh-cities.webp", "images/pink-floyd-reunion/spotify.webp", "images/pink-floyd-reunion/instagram-ar.webp", "images/pink-floyd-reunion/social.webp", "images/pink-floyd-reunion/press.webp" ]}
     ],
   },
   {
@@ -485,9 +466,9 @@ const PROJECTS = [
         "images/franklin-gothic/page-12.webp",
         "images/franklin-gothic/page-13.webp",
         "images/franklin-gothic/page-14.webp",
-        "images/franklin-gothic/page-15.webp",
+        "images/franklin-gothic/page-15.webp"
       ]},
-      { images: [ "images/franklin-gothic/overview.webp" ]},
+      { images: [ "images/franklin-gothic/overview.webp" ]}
     ],
   },
   {
@@ -499,7 +480,7 @@ const PROJECTS = [
     thumb: "images/karel-martens/thumb.webp", fit: "contain", thumbColor: "#ffffff",
     cover: "images/karel-martens/spread-1.webp",
     blocks: [
-      { images: [ "images/karel-martens/spread-1.webp", "images/karel-martens/spread-2.webp", "images/karel-martens/spread-3.webp", "images/karel-martens/spread-4.webp", "images/karel-martens/spread-5.webp" ]},
+      { images: [ "images/karel-martens/spread-1.webp", "images/karel-martens/spread-2.webp", "images/karel-martens/spread-3.webp", "images/karel-martens/spread-4.webp", "images/karel-martens/spread-5.webp" ]}
     ],
-  },
+  }
 ];
