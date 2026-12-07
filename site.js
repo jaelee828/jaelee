@@ -3,6 +3,7 @@ function renderHeader(current) {
   const links = [
     ["index.html", "Work", "work"],
     ["not-work.html", "Not Work Work", "notwork"],
+    ["archive.html", "Archive", "archive"],
     ["about.html", "About", "about"],
   ];
   const header = document.createElement("header");

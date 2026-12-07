@@ -263,3 +263,7 @@ body.dark .site-header, body.dark .site-header a { color: #fff; background: tran
 .book .spread.split[data-keep="left"]::before { background: linear-gradient(to left, rgba(0,0,0,.18), rgba(0,0,0,0) 40%); }
 .book .spread.split[data-keep="right"]::before { background: linear-gradient(to right, rgba(0,0,0,.18), rgba(0,0,0,0) 40%); }
 @keyframes castShadow { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+/* 첫 설명 아래 여백 + MTA 편지 한 화면에 */
+.project-meta + .block-text { padding-bottom: 96px; }
+.project-hero.fit > img { max-height: 72vh; }
+@media (max-width: 720px) { .project-meta + .block-text { padding-bottom: 48px; } }
