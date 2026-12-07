@@ -28,7 +28,7 @@ function media(src) {
 // ── 갤러리: 이미지를 자르지 않고, 줄마다 높이를 맞춰 정렬 ──
 // 묶음(어떤 이미지끼리 나란히 둘지)은 원래 Squarespace 배치(layout.js)를 따르고,
 // 크기는 실제 이미지 비율(dims.js)로 계산해서 잘리는 부분이 없어요.
-const GAP = 12;
+const GAP = 18;
 function ratioOf(src) {
   if (/^(youtube|vimeo|film):/.test(src)) return 16 / 9;
   const D = typeof DIMS !== "undefined" ? DIMS : {};
@@ -70,11 +70,12 @@ function planBlock(b) {
 }
 
 function galleryHTML(b) {
-  return `<div class="gallery">` + planBlock(b).map(cols =>
+  const cls = ["gallery", b.feed && "feed", b.bleed && "bleed", b.space && "space", b.small && "small", b.wide && "wide"].filter(Boolean).join(" ");
+  return `<div class="${cls}">` + planBlock(b).map(cols =>
     `<div class="g-row">` + cols.map(col =>
       `<div class="g-col">` + col.map(it => {
         const r = ratioOf(it.src);
-        return `<div class="g-item${/fc24\.mp4$/.test(it.src) ? " overlay-logo" : ""}" data-r="${r || ""}" data-lw="${it.lw || ""}"${r ? ` style="aspect-ratio:${r}"` : ""}>${media(it.src)}</div>`;
+        return `<div class="g-item${/fifa-play\.mp4$/.test(it.src) ? " overlay-logo" : ""}" data-r="${r || ""}" data-lw="${it.lw || ""}"${r ? ` style="aspect-ratio:${r}"` : ""}>${media(it.src)}</div>`;
       }).join("") + `</div>`).join("") + `</div>`).join("") + `</div>`;
 }
 
@@ -83,6 +84,7 @@ function layoutGalleries() {
   const maxH = window.innerHeight * 0.85;
   document.querySelectorAll(".gallery").forEach(gal => {
     const W = gal.clientWidth;
+    const GAP = gal.classList.contains("feed") ? 0 : 18;
     gal.querySelectorAll(".g-row").forEach(row => {
       const cols = [...row.children].map(c => ({ el: c, items: [...c.children].map(el => ({ el, r: parseFloat(el.dataset.r) || 1.5, lw: parseFloat(el.dataset.lw) || 0 })) }));
       if (mobile) { row.classList.add("stack"); row.style.width = ""; cols.forEach(c => c.el.style.width = ""); return; }
@@ -97,8 +99,12 @@ function layoutGalleries() {
       if (n === 1 && k[0] === 1) {
         const r = cols[0].items[0].r, lw = cols[0].items[0].lw;
         let w = W;
-        if (r < 1.15) w = Math.min(W, (W - GAP) / 2, maxH * r);
-        if (lw && lw < 400) w = Math.min(w, Math.round(W * lw / 1240));
+        const wide = gal.classList.contains("wide") || gal.classList.contains("feed");
+        if (r < 1.15 && !wide) w = Math.min(W, (W - GAP) / 2, maxH * r);
+        if (wide && r < 1.15) w = W * 0.8;
+        if (gal.classList.contains("feed")) w = W * 0.8;
+        if (gal.classList.contains("small")) w = Math.min(w, W * 0.42);
+        if (lw && lw < 400 && !wide) w = Math.min(w, Math.round(W * lw / 1240));
         H = w / r;
       }
       const widths = cols.map((c, i) => (H - GAP * (k[i] - 1)) / s[i]);
@@ -117,28 +123,58 @@ document.addEventListener("load", e => {
   }
 }, true);
 
-// ── 책: 클릭하면 한 장씩 넘어가는 플립북 ──
-function bookHTML(pages) {
-  const leaves = [];
-  for (let i = 0; i < pages.length; i += 2) leaves.push([pages[i], pages[i + 1]]);
-  return `<div class="book-wrap"><div class="book" data-at="0">` + leaves.map((l, i) =>
-    `<div class="leaf" style="z-index:${leaves.length - i}">
-      <div class="face front"><img src="${l[0]}" alt=""></div>
-      <div class="face back">${l[1] ? `<img src="${l[1]}" alt="">` : ""}</div>
-    </div>`).join("") + `</div><p class="book-hint">Click to turn the page</p></div>`;
+// ── 책: 펼친 면(spread) 이미지를 한 장씩 넘기는 플립북 (클릭 / ← → 키) ──
+function bookHTML(spreads) {
+  return `<div class="book-wrap"><div class="book" data-at="0" tabindex="0" style="--img:url('${spreads[0]}')">
+    <div class="spread base"></div>
+    <div class="turn"><div class="side front"></div><div class="side back"></div></div>
+    <button class="nav prev" aria-label="Previous page">←</button><button class="nav next" aria-label="Next page">→</button>
+  </div><p class="book-hint"><span class="count">1 / ${spreads.length}</span> · Click or use ← → to turn the page</p></div>`;
 }
-document.addEventListener("click", e => {
-  const book = e.target.closest && e.target.closest(".book");
-  if (!book) return;
-  const leaves = [...book.querySelectorAll(".leaf")];
-  let at = +book.dataset.at;
-  const r = book.getBoundingClientRect();
-  const fwd = at === 0 || e.clientX > r.left + r.width / 2;
-  if (fwd && at < leaves.length) { leaves[at].classList.add("flipped"); leaves[at].style.zIndex = 100 + at; at++; }
-  else if (!fwd && at > 0) { at--; const l = leaves[at]; l.classList.remove("flipped"); setTimeout(() => l.style.zIndex = leaves.length - at, 450); }
-  book.dataset.at = at;
-  book.classList.toggle("open", at > 0 && at < leaves.length);
-  book.classList.toggle("end", at === leaves.length);
+function turnBook(book, dir) {
+  if (book._busy) return;
+  const spreads = book._spreads; let at = +book.dataset.at; const to = at + dir;
+  if (to < 0 || to >= spreads.length) return;
+  book._busy = true;
+  const base = book.querySelector(".base"), turn = book.querySelector(".turn");
+  const front = turn.querySelector(".front"), back = turn.querySelector(".back");
+  const url = s => `url('${s}')`;
+  // 넘어가는 종이: 앞(현재 면의 한쪽) / 뒤(다음 면의 반대쪽)
+  turn.className = "turn " + (dir > 0 ? "fwd" : "bwd");
+  front.style.backgroundImage = url(spreads[at]);
+  back.style.backgroundImage = url(spreads[to]);
+  // 바닥: 넘기는 동안 보이는 쪽은 다음 면, 가려진 쪽은 현재 면
+  base.style.backgroundImage = `${url(spreads[to])}`;
+  base.dataset.keep = dir > 0 ? "left" : "right";
+  base.style.setProperty("--keep", url(spreads[at]));
+  base.classList.add("split");
+  void turn.offsetWidth;
+  turn.classList.add("go");
+  setTimeout(() => {
+    base.classList.remove("split"); base.style.backgroundImage = url(spreads[to]);
+    turn.className = "turn";
+    book.dataset.at = to; book._busy = false;
+    const c = book.parentNode.querySelector(".count"); if (c) c.textContent = `${to + 1} / ${spreads.length}`;
+  }, 950);
+}
+function initBooks() {
+  document.querySelectorAll(".book").forEach(book => {
+    const p = PROJECTS.find(x => x.blocks.some(b => b.book && b.book[0] && book.style.getPropertyValue("--img").includes(b.book[0])));
+    book._spreads = p.blocks.find(b => b.book).book;
+    book._spreads.forEach(s => { const i = new Image(); i.src = s; });
+    book.querySelector(".base").style.backgroundImage = `url('${book._spreads[0]}')`;
+    book.addEventListener("click", e => {
+      if (e.target.closest(".prev")) return turnBook(book, -1);
+      if (e.target.closest(".next")) return turnBook(book, 1);
+      const r = book.getBoundingClientRect();
+      turnBook(book, e.clientX < r.left + r.width / 2 ? -1 : 1);
+    });
+  });
+}
+document.addEventListener("keydown", e => {
+  const book = document.querySelector(".book"); if (!book) return;
+  if (e.key === "ArrowRight") turnBook(book, 1);
+  if (e.key === "ArrowLeft") turnBook(book, -1);
 });
 
 function esc(s) {
@@ -239,6 +275,7 @@ function renderProject() {
   if (!p) { main.innerHTML = `<div class="project"><p class="empty">Not found. <a href="index.html">Back to work</a></p></div>`; return; }
 
   document.title = `${p.title} — ${SITE.name}`;
+  document.body.classList.toggle("dark", !!p.dark);
   const group = PROJECTS.filter(x => x.category === p.category);
   const i = group.indexOf(p);
   const prev = group[(i - 1 + group.length) % group.length];
@@ -273,5 +310,6 @@ function renderProject() {
   </nav></div>`;
   main.innerHTML = html;
   layoutGalleries();
+  initBooks();
   window.scrollTo(0, 0);
 }

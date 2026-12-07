@@ -24,18 +24,18 @@ const SITE = {
 const PROJECTS = [
   // ───────────────────────── WORK ─────────────────────────
   {
-    id: "skip-the-fantasy", hero: "images/skip-the-fantasy/ooh-car-crash.webp",
+    id: "skip-the-fantasy", hero: "images/skip-the-fantasy/ooh-car-crash-v2.webp",
     video: "videos/skip-the-fantasy.mp4", poster: "videos/skip-the-fantasy.jpg",
     category: "work",
     year: 2025,
     title: "Skip the Fantasy",
     client: "Hinge",
-    cover: "images/skip-the-fantasy/ooh-car-crash.webp",
+    cover: "images/skip-the-fantasy/ooh-car-crash-v2.webp",
     blocks: [
       { text: "Couples that have met on apps often skip the story on how they met, or think they need some grand story like a hollywood movie. But truthfully, it doesn't matter how you meet. It just matters that you actually met." },
-      { images: [ "images/skip-the-fantasy/ooh-car-crash.webp" ]},
+      { images: [ "images/skip-the-fantasy/ooh-car-crash-v2.webp" ]},
       { images: [ "youtube:wa0NONjAYmU", "youtube:LJPk4jyFBkI" ]},
-      { images: [ "images/skip-the-fantasy/ooh-train.webp", "images/skip-the-fantasy/ooh-runners.webp" ]},
+      { images: [ "images/skip-the-fantasy/ooh-train-v2.webp", "images/skip-the-fantasy/ooh-runners.webp" ]},
       { heading: "Travel Activity · The Romantic Destination You’ve Been Searching For",
         text: "People see places like Paris or the Eiffel Tower as romantic spots where love might happen. But those movie moments rarely do. So Hinge reframes it: “If you didn’t find love there, find it here.” The idea is to position Hinge as the real romantic activity." },
       { images: [ "images/skip-the-fantasy/ooh-new-york.webp", "images/skip-the-fantasy/ooh-london.webp", "images/skip-the-fantasy/ooh-paris.webp" ]},
@@ -45,8 +45,39 @@ const PROJECTS = [
       { heading: "Activation · Adult Fairy Tale",
         text: "Disney-style fairy tales don’t happen in real life. So Hinge created a “Reality Check Romance Book” for adults." },
       { images: [ "images/skip-the-fantasy/fairy-tale-books.webp" ]},
-      { grid: true, images: [
-      ]}
+      { book: [ "images/skip-the-fantasy/book/01.webp", "images/skip-the-fantasy/book/02.webp", "images/skip-the-fantasy/book/03.webp", "images/skip-the-fantasy/book/04.webp", "images/skip-the-fantasy/book/05.webp", "images/skip-the-fantasy/book/06.webp", "images/skip-the-fantasy/book/07.webp", "images/skip-the-fantasy/book/08.webp", "images/skip-the-fantasy/book/09.webp" ]}
+    ],
+  },
+  {
+    id: "good-runners", hero: "images/nike/hero.webp",
+    category: "work",
+    year: 2025,
+    title: "Good Runners Buy Nike, Great Runners Throw Nike Away",
+    client: "Nike",
+    cover: "images/nike/hero.webp",
+    thumbColor: "#111",
+    blocks: [
+      { text: "You can read a runner by the bottom of their shoes. A sole worn flat is proof of every early morning and every extra mile. Great runners don’t retire a pair halfway. They run it into the ground, and only then let it go. Nike turns that last, worn-out pair into a badge of honor." },
+      { images: [ "images/nike/hero.mp4" ]},
+      { heading: "Activation · Infinity Track",
+        text: "A track with no finish line, built for runners who keep going until their shoes give out first." },
+      { images: [ "images/nike/infinity-top.webp", "images/nike/infinity-angle.webp" ]},
+      { heading: "Activation · Run for Nothing",
+        text: "An ultra-endurance race with no set distance. It ends when your Nike soles do." },
+      { images: [ "images/nike/run-for-nothing.webp" ]},
+      { images: [ "images/nike/run-for-nothing.mp4" ]},
+      { heading: "Activation · Nike x The Met",
+        text: "An exhibition that treats fully worn-out running shoes like masterpieces, honoring the pairs their owners never gave up on." },
+      { images: [ "images/nike/met-banner.webp" ]},
+      { images: [ "images/nike/met-statue.webp", "images/nike/met-tombstones.webp" ]},
+      { heading: "Activation · The Finish Bin",
+        text: "Street bins made only for shoes that are truly finished, a nudge for runners who toss their pairs too early." },
+      { images: [ "images/nike/finish-bin.webp" ]},
+      { heading: "Activation · Repackaging",
+        text: "Once a pair is worn to the end, runners can lay it to rest in a keepsake box that carries their story with it." },
+      { images: [ "images/nike/box-set.webp" ]},
+      { images: [ "images/nike/box-hands.webp" ]},
+      { images: [ "images/nike/box-letter.webp" ]}
     ],
   },
   {
@@ -91,7 +122,7 @@ const PROJECTS = [
       { images: [ "images/you-are-one-of-us/mural.webp" ]},
       { heading: "Under the Brim",
         text: "" }, // ← 원래 사이트에서 The Roster와 같은 글이 들어가 있었어요. 새 설명을 써 넣으세요.
-      { images: [
+      { feed: true, images: [
         "images/you-are-one-of-us/caps-grid-1.webp",
         "images/you-are-one-of-us/caps-grid-2.webp"
       ]}
@@ -159,7 +190,9 @@ const PROJECTS = [
       { heading: "Out of Home",
         text: "Real-time leaderboard showing the most popular custom drinks in each region." },
       { images: [ "images/starbucks-now/leaderboard-subway.mp4", "images/starbucks-now/leaderboard-bus.mp4" ]},
-      { images: [ "images/starbucks-now/notification.webp", "images/starbucks-now/tiktok.webp", "images/starbucks-now/now-logo.mp4" ]}
+      { images: [ "images/starbucks-now/notification.webp" ]},
+      { bleed: true, images: [ "images/starbucks-now/tiktok.webp" ]},
+      { images: [ "images/starbucks-now/now-logo.mp4" ]}
     ],
   },
   {
@@ -192,7 +225,7 @@ const PROJECTS = [
     ],
   },
   {
-    id: "tardy-but-loved",
+    id: "tardy-but-loved", hero: "images/tardy-but-loved/letter.webp",
     video: "videos/tardy-but-loved.mp4", poster: "videos/tardy-but-loved.jpg",
     category: "work",
     year: 2025,
@@ -202,20 +235,15 @@ const PROJECTS = [
     cover: "images/tardy-but-loved/poster.webp",
     blocks: [
       { text: "New York’s infamous orange subway seats are finally retiring! 🚇💨 Late, worn-out, and sometimes… suspiciously smelly. But always there. A silent companion on groggy commutes, a cradle for naps, and an unexpected stage for human drama. Now, it’s time for the last ride. Always late, always real. Thanks, orange seats!" },
-      { images: [
-        "images/tardy-but-loved/letter.webp",
-        "images/tardy-but-loved/poster.webp"
-      ]},
+      { small: true, images: [ "images/tardy-but-loved/poster.webp" ]},
       { heading: "@TardybutLoved", text: "" },
-      { images: [
-        "images/tardy-but-loved/seats-grid.webp",
-        "images/tardy-but-loved/in-the-wild.webp"
-      ]},
-      { grid: true, images: [
+      { space: true, wide: true, images: [ "images/tardy-but-loved/seats-grid.webp" ]},
+      { space: true, images: [ "images/tardy-but-loved/in-the-wild.webp" ]},
+      { space: true, grid: true, images: [
         "images/tardy-but-loved/seat-letter.mp4",
         "images/tardy-but-loved/subway-door.mp4"
       ]},
-      { images: [ "images/tardy-but-loved/instagram-stories.webp" ]}
+      { space: true, wide: true, images: [ "images/tardy-but-loved/instagram-stories.webp" ]}
     ],
   },
   {
@@ -253,7 +281,7 @@ const PROJECTS = [
     ],
   },
   {
-    id: "heinzack-the-morning",
+    id: "heinzack-the-morning", hero: "videos/heinzack-the-morning.mp4",
     video: "videos/heinzack-the-morning.mp4", poster: "videos/heinzack-the-morning.jpg",
     category: "work",
     year: 2025,
@@ -327,7 +355,7 @@ const PROJECTS = [
         "images/we-will-not-be-closed/post-5.webp",
         "images/we-will-not-be-closed/post-6.webp"
       ]},
-      { images: [ "images/we-will-not-be-closed/instagram.webp", "images/we-will-not-be-closed/cover.mp4" ]}
+      { space: true, images: [ "images/we-will-not-be-closed/instagram.webp", "images/we-will-not-be-closed/cover.mp4" ]}
     ],
   },
 
@@ -425,9 +453,9 @@ const PROJECTS = [
       ]}
     ],
   },
-  { id: "the-gunners-dream",         category: "notwork", year: 2025, title: "The Gunner’s Dream",        client: "Film",        cover: "images/the-gunners-dream/thumb.webp", thumb: "images/the-gunners-dream/thumb.webp",  blocks: [ { images: [ "youtube:4d1HaiT8dxM" ]} ] },
+  { id: "the-gunners-dream", dark: true,         category: "notwork", year: 2025, title: "The Gunner’s Dream",        client: "Film",        cover: "images/the-gunners-dream/thumb.webp", thumb: "images/the-gunners-dream/thumb.webp",  blocks: [ { images: [ "youtube:4d1HaiT8dxM" ]} ] },
   {
-    id: "pink-floyd-reunion",
+    id: "pink-floyd-reunion", dark: true, hero: "film:pink-floyd-reunion", video: "videos/pink-floyd-reunion.mp4", poster: "videos/pink-floyd-reunion.jpg",
     category: "notwork",
     year: 2025,
     title: "Pink Floyd Reunion",
@@ -456,6 +484,7 @@ const PROJECTS = [
     cover: "images/franklin-gothic/page-12.webp",
     blocks: [
       { images: [ "images/franklin-gothic/lenticular-cards.webp" ]},
+      { images: [ "film:franklin-cards" ]},
       { grid: true, images: [
         "images/franklin-gothic/page-01.webp",
         "images/franklin-gothic/page-02.webp",
@@ -473,6 +502,7 @@ const PROJECTS = [
         "images/franklin-gothic/page-14.webp",
         "images/franklin-gothic/page-15.webp"
       ]},
+      { images: [ "film:franklin-book" ]},
       { images: [ "images/franklin-gothic/overview.webp" ]}
     ],
   },
