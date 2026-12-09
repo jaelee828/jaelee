@@ -375,7 +375,7 @@ const PROJECTS = [
   {
     id: "cap-lamp", category: "notwork", year: 2025, title: "Cap Lamp", client: "Lighting",
     cover: "images/objects/lamp-cover.webp", thumb: "images/objects/lamp-cover.webp", noHero: true,
-    blocks: [ { object: { dir: "images/objects/lamp", n: 17, lit: "images/objects/lamp-lit", litN: 9 } } ],
+    blocks: [ { object: { dir: "images/objects/lamp", n: 19, lit: "images/objects/lamp-lit", litN: 19 } } ],
   },
   {
     id: "shot-on-iphone",
