@@ -365,7 +365,7 @@ const PROJECTS = [
   {
     id: "rock-star-vase", category: "notwork", year: 2025, title: "Rock Star Vase", client: "Ceramics",
     cover: "images/objects/vase-cover.webp", thumb: "images/objects/vase-cover.webp", noHero: true,
-    blocks: [ { object: { dir: "images/objects/vase", n: 12 } } ],
+    blocks: [ { object: { dir: "images/objects/vase", n: 11 } } ],
   },
   {
     id: "cardboard-clock", category: "notwork", year: 2025, title: "Cardboard Clock", client: "Object",
