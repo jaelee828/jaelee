@@ -65,5 +65,12 @@
       `<li><a href="tel:${SITE.phone.replace(/\s/g, "")}">${SITE.phone}</a></li>` +
       `<li><a href="${SITE.resume}" target="_blank" rel="noopener">Resume</a></li>`;
   </script>
+  <img id="under" src="images/under.webp" alt="Under construction" style="position:fixed;left:0;top:0;width:clamp(120px,14vw,220px);z-index:50;pointer-events:none">
+  <script>
+  (function(){var e=document.getElementById('under'),x=Math.random()*300,y=Math.random()*300,vx=1.6,vy=1.2;
+  (function f(){var W=innerWidth-e.offsetWidth,H=innerHeight-e.offsetHeight;x+=vx;y+=vy;
+  if(x<0||x>W){vx=-vx;x=Math.max(0,Math.min(x,W))}if(y<0||y>H){vy=-vy;y=Math.max(0,Math.min(y,H))}
+  e.style.transform='translate('+x+'px,'+y+'px)';requestAnimationFrame(f)})()})();
+  </script>
 </body>
 </html>
