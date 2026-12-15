@@ -364,7 +364,7 @@ const PROJECTS = [
   // 아직 내용이 비어 있어요. cover(대표 이미지)와 blocks(글, 이미지)를 채워 주세요.
   {
     id: "rock-star-vase", category: "notwork", year: 2025, title: "Rock Star Vase", client: "Ceramics",
-    cover: "images/objects/vase-cover.webp", thumb: "images/objects/vase-cover.webp", noHero: true,
+    cover: "images/objects/vase-cover.webp", thumb: "images/objects/vase-hover.webp", thumbColor: "#ffffff", noHero: true,
     blocks: [ { object: { dir: "images/objects/vase", n: 11 } } ],
   },
   /* hidden for now
