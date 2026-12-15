@@ -367,6 +367,7 @@ const PROJECTS = [
     cover: "images/objects/vase-cover.webp", thumb: "images/objects/vase-cover.webp", noHero: true,
     blocks: [ { object: { dir: "images/objects/vase", n: 11 } } ],
   },
+  /* hidden for now
   {
     id: "cardboard-clock", category: "notwork", year: 2025, title: "Cardboard Clock", client: "Object",
     cover: "images/objects/clock-cover.webp", thumb: "images/objects/clock-cover.webp", noHero: true,
@@ -377,6 +378,7 @@ const PROJECTS = [
     cover: "images/objects/lamp-cover.webp", thumb: "images/objects/lamp-cover.webp", noHero: true,
     blocks: [ { object: { dir: "images/objects/lamp", n: 19, lit: "images/objects/lamp-lit", litN: 19 } } ],
   },
+  */
   {
     id: "shot-on-iphone",
     category: "notwork",
